@@ -2,21 +2,9 @@
 
 This document presents the proposed data model for AirWatch, based on the 10 selected entities and the project's current requirements.
 
-**Modeling note:** `PollutantReading` is treated as an M:N relationship between `AirQualityRecord` and `Pollutant`, with `concentration` as a relationship attribute. It is not an additional conceptual entity. When the ER model is converted into MySQL tables, this relationship will be implemented using an associative table.
+**Modeling note:** `PollutantReading` is treated as an M:N relationship between `AirQualityRecord` and `Pollutant`, with `concentration` as a relationship attribute. It is not an additional conceptual entity. When the ER model is converted into PostresgSQL tables, this relationship will be implemented using an associative table.
 
 # 1. Entity List and Attributes
-
-The data types below are proposed MySQL data types.
-
-### Key and nullability notation
-
-| Notation | Meaning |
-|---|---|
-| PK | Primary Key |
-| FK | Foreign Key |
-| NOT NULL | Attribute is required |
-| UNIQUE | Value, or specified combination of values, must be unique |
-| NULL | Attribute may be left empty |
 
 ## 1.1 Country
 
@@ -316,7 +304,7 @@ A composite attribute can be divided into smaller meaningful attributes.
 | Full Name | First Name, Last Name |
 | Coordinates | Latitude, Longitude |
 
-For AirWatch, `full_name` could be represented as `first_name` and `last_name` if the group wants to store them separately. Geographical coordinates are already represented by separate `latitude` and `longitude` attributes in City and MonitoringLocation.
+For AirWatch, `full_name` could be represented as `first_name` and `last_name`. Geographical coordinates are already represented by separate `latitude` and `longitude` attributes in City and MonitoringLocation.
 
 ## 3.3 Multivalued Attributes
 
@@ -327,7 +315,7 @@ Examples in AirWatch are represented through relationships rather than by storin
 - A city may have multiple monitoring locations, represented by the 1:N relationship between City and MonitoringLocation.
 - An air quality record may contain readings for multiple pollutants, represented through the M:N relationship with Pollutant.
 
-Therefore, no multivalued attributes are required in the current entity design.
+Therefore, no multivalued attributes are required in the this entity design.
 
 ## 3.4 Derived Attributes
 
