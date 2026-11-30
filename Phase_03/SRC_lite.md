@@ -1,9 +1,8 @@
 # Software Requirements Specification (SRS-lite)
 ## AirWatch: AQI Monitoring, Forecasting and Analysis System
 
-**Version:** 1.0  
 **Date:** 30 November 2026  
-**Database Management System:** MySQL  
+**Database Management System:** PostgrerSQL  
 **Programming / Data Integration:** Python (planned)  
 
 ---
@@ -106,17 +105,9 @@ The planned data collection process is:
 No physical pollution-monitoring sensors will be developed for this project.
 
 ### 3.4 Domain Interview / Survey
-A short interview with a person familiar with environmental pollution, air quality monitoring or AQI information is strongly encouraged to validate the project's requirements.
 
 - **Interview status:** Pending. No interview findings have been recorded yet.
 - **Suggested interview participant:** An environmental science student, environmental science instructor, environmental researcher or person familiar with air quality monitoring.
-
-**Suggested questions:**
-1. Which air quality indicators or pollutants are most important when examining air pollution?
-2. How useful is it to compare air quality between different cities?
-3. What information would make historical AQI records useful?
-4. How should pollution threshold alerts be used?
-5. What difficulties arise when obtaining reliable air quality measurements?
 
 **Interview summary to complete after conducting the interview:**
 
@@ -170,8 +161,8 @@ The following requirements describe the operations AirWatch must support.
 | **FR-26** | The system shall allow historical pollutant concentrations to be retrieved for selected pollutants, locations and date ranges. | Should |
 | **FR-27** | The system shall display or retrieve the date and source associated with air quality information so users can identify its origin and freshness. | Should |
 
-> **Forecast accuracy clarification:** The actual city-level value used for comparison will be calculated from the daily AQI records of available monitoring locations within that city. The initial proposed method is the arithmetic average of the available station AQI values for the date. This is an analytical summary for the project, not necessarily an official city-wide AQI. The comparison should be interpreted accordingly.
-
+> **Forecast accuracy clarification:** The actual city-level value used for comparison will be calculated from the daily AQI records of available monitoring locations within that city. The initial proposed method is the arithmetic average of the available station AQI values for the date. This is an analytical summary for the project, not necessarily an official city-wide AQI.
+> 
 > **Alert behavior:** The initial rule is that an alert is generated when any monitoring location within the selected city records a daily AQI greater than the user's threshold. Each generated alert will refer to the particular measurement that triggered it.
 
 ---
@@ -286,7 +277,6 @@ These requirements concern the quality, reliability and management of stored dat
 | **NFR-12** | Scalability | The database design shall support adding further cities, monitoring locations, users and historical records without requiring a fundamental redesign. |
 | **NFR-13** | Auditability | The source and relevant retrieval date shall be retained for imported measurements and forecasts. |
 
-> The performance figures are proposed project targets and should be tested on the group's actual development environment.
 
 ---
 
@@ -296,7 +286,6 @@ These requirements concern the quality, reliability and management of stored dat
 The main actors are:
 - General User / Guest
 - Registered User
-- Administrator / Data Manager
 - External API Provider
 
 ### 8.3 Use Case List
@@ -416,4 +405,146 @@ The main actors are:
   1. The data collection process requests daily AQI information from the external API.
   2. The returned information is validated.
   3. The system identifies the corresponding monitoring location, date and source.
-  4. The system
+  4. If a daily record already exists, the system prevents a duplicate insertion.
+- **Postcondition:**
+  - Valid new daily measurements have been stored.
+  - Any qualifying alerts have been generated without duplicates.
+
+## 9. Assumptions, Constraints and Risks
+
+### 9.1 Assumptions
+1. External APIs will provide sufficient AQI information for the selected cities.
+2. The selected data sources will provide identifiable daily measurements for monitoring locations, where station-level coverage is available.
+3. The system will use a consistent AQI standard for its measurements and forecasts.
+4. The system will maintain one daily AQI record per monitoring location.
+5. The system will retrieve forecasts three calendar days before their respective target dates.
+6. Forecast accuracy will be analyzed by comparing the forecast with a derived actual city-level value calculated from available monitoring-location records.
+7. A registered user may configure an alert threshold for each selected city.
+8. The project will use POstgreSQL as its primary database management system.
+
+### 9.2 Constraints
+1. The system depends on the availability, limitations and coverage of external APIs.
+2. The project is limited to selected cities rather than worldwide coverage.
+3. The system will not develop its own machine-learning or AQI forecasting algorithm.
+4. The system will not use physical monitoring sensors.
+5. The system will not send automated SMS, phone or email notifications.
+6. The project must be completed within the course's semester-project schedule.
+7. Forecasts for the same city and target date cannot be replaced by subsequent forecasts.
+
+### 9.3 Risks and Mitigation
+
+| Risk | Probability | Impact | Mitigation |
+| :--- | :--- | :--- | :--- |
+| External API does not provide sufficient coverage for selected Pakistani cities. | Medium | High | Test multiple providers before finalizing the data source and choose cities with available data. |
+| Missing or inconsistent pollutant measurements. | High | Medium | Validate incoming data, preserve missing values correctly and avoid treating unavailable measurements as zero. |
+| External API downtime or request limits. | Medium | High | Preserve previously collected information and handle failed requests without deleting historical data. |
+| Forecast and actual measurement methodologies differ. | Medium | High | Use a consistent AQI standard, document the city-level aggregation method and clearly label the comparison as an analytical estimate. |
+| Duplicate records or alerts caused by repeated data imports. | Medium | Medium | Use database uniqueness constraints and validation before inserting records. |
+
+---
+
+## 10. Traceability Matrix
+
+The following table connects the functional requirements to the database objects and the planned verification methods. It will be updated as the ER diagram, relational schema and SQL implementation are completed.
+
+| Requirement | Related Entity / Table / Query | Verification Method |
+| :--- | :--- | :--- |
+| **FR-01** | `Country`, `City` | Verify that cities reference valid countries. |
+| **FR-02** | `City`, `MonitoringLocation` | Verify city-to-location relationships. |
+| **FR-03** | `Source` | Insert and retrieve data source records. |
+| **FR-04** | `AirQualityRecord`, `Source` | Test importing daily measurements. |
+| **FR-05** | `AirQualityRecord` | Verify AQI value, category and date storage. |
+| **FR-06** | `AirQualityRecord` | Test uniqueness of `location_id` and `record_date`. |
+| **FR-07** | `Pollutant` | Verify the pollutant catalogue. |
+| **FR-08** | `AirQualityRecord`, `Pollutant`, `PollutantReading` associative table | Insert and retrieve pollutant concentrations through the M:N relationship. |
+| **FR-09** | `PollutantReading` | Test handling of missing concentrations. |
+| **FR-10** | `City`, `MonitoringLocation`, `AirQualityRecord` | SQL query for latest daily AQI by city. |
+| **FR-11** | `MonitoringLocation`, `AirQualityRecord` | SQL query using a date range. |
+| **FR-12** | `AQIForecast`, `City`, `Source` | Test forecast retrieval and storage. |
+| **FR-13** | `AQIForecast` | Test the three-day retrieval schedule. |
+| **FR-14** | `AQIForecast` | Test uniqueness of `city_id` and `target_date` and ensure existing forecasts are not overwritten. |
+| **FR-15** | `AQIForecast` | Verify forecast attributes and retrieval date. |
+| **FR-16** | `AQIForecast`, `City`, `MonitoringLocation`, `AirQualityRecord` | SQL join for matching city and target date. |
+| **FR-17** | `AQIForecast`, `AirQualityRecord` | SQL calculation of absolute forecast error. |
+| **FR-18** | `City`, `MonitoringLocation`, `AirQualityRecord` | SQL queries comparing selected cities. |
+| **FR-19** | `User` | Test user registration and account retrieval. |
+| **FR-20** | `User`, `AlertRule`, `City` | Test creation of a city-specific alert rule. |
+| **FR-21** | `AlertRule` | Test modifying and deactivating rules. |
+| **FR-22** | `AlertRule`, `PollutionAlert`, `AirQualityRecord` | Test alert generation when AQI exceeds the threshold. |
+| **FR-23** | `PollutionAlert` | Test uniqueness of `rule_id` and `record_id`. |
+| **FR-24** | `User`, `AlertRule`, `PollutionAlert` | Test retrieval and read-status updates for the owning user. |
+| **FR-25** | `Source`, `AirQualityRecord`, `AQIForecast` | Verify source associations. |
+| **FR-26** | `Pollutant`, `PollutantReading`, `AirQualityRecord` | SQL query filtering pollutant readings by date and location. |
+| **FR-27** | `Source`, `AirQualityRecord`, `AQIForecast` | Retrieve source and retrieval-date information. |
+
+### 10.1 Business Rule Traceability
+
+| Business Rule | Related FRs | Planned Enforcement |
+| :--- | :--- | :--- |
+| **BR-01** | FR-01 | Foreign key from `City` to `Country`. |
+| **BR-02** | FR-02 | Foreign key from `MonitoringLocation` to `City`. |
+| **BR-03** | FR-05, FR-06 | Unique constraint on `location_id` and `record_date`. |
+| **BR-04** | FR-07, FR-08 | Unique `record_id` and `pollutant_id` combination in the associative table. |
+| **BR-05** | FR-12, FR-14, FR-15 | Unique constraint on `city_id` and `target_date`. |
+| **BR-06** | FR-13, FR-14 | Python scheduling and database validation. |
+| **BR-07** | FR-16, FR-17 | SQL aggregation and forecast comparison query. |
+| **BR-08** | FR-03, FR-25, FR-27 | Foreign keys to `Source`. |
+| **BR-09** | FR-19, FR-20 | Foreign keys from `AlertRule` to `User` and `City`. |
+| **BR-10** | FR-20, FR-21 | Unique active user-city rule enforced through application logic and database safeguards. |
+| **BR-11** | FR-22 | Python threshold comparison logic. |
+| **BR-12** | FR-23 | Unique constraint on `rule_id` and `record_id`. |
+| **BR-13** | FR-21, FR-22 | Application check of `is_active`. |
+| **BR-14** | FR-19, FR-20, FR-24 | User ownership validation in application queries. |
+
+## 11. Supporting Software Engineering Artifacts
+
+### 11.1 Project Plan
+Project plan is the same as given in the document.
+ Member 1 – Database | Member 2 – Data Integration and Testing | Joint Activities |
+ | :--- | :--- | :--- |
+
+
+### 11.2 Version Control
+The group will maintain a shared GitHub repository containing:
+- SRS and project proposal documents.
+- ER diagrams and database design files.
+- SQL scripts and sample data.
+- Python API integration scripts.
+- SQL analytical queries.
+- Test cases and project documentation.
+
+**Version control rules:**
+1. Both members will be added as repository contributors.
+2. Both members must make meaningful commits throughout the project.
+3. Changes to database design and implementation will be committed regularly.
+4. Important changes will have descriptive commit messages.
+5. The repository will contain the latest version of project documentation and implementation files.
+
+### 11.3 Change Log
+The following initial design decisions have been recorded during requirements refinement.
+
+| Version | Date | Change | Reason |
+| :--- | :--- | :--- | :--- |
+| **0.1** | 30 Nov 2026 | Initial SRS-lite draft. | Establish the project requirements. |
+| **0.2** | 30 Nov 2026 | Changed air quality observations to daily records rather than multiple observations per day. | Simplify storage and maintain one AQI value per monitoring location per date. |
+| **0.3** | 30 Nov 2026 | Modeled `PollutantReading` as an M:N relationship rather than a conceptual entity. | Concentration depends on both the air quality record and pollutant. |
+| **0.4** | 30 Nov 2026 | Decided to calculate forecast accuracy through SQL queries rather than introduce a separate `ForecastAccuracy` entity. | The required values can be derived from existing records and forecasts. |
+| **0.5** | 30 Nov 2026 | Retained registered users and pollution alert functionality in the project scope. | Support personalized city-specific pollution thresholds. |
+
+> Further changes resulting from instructor feedback, API testing or implementation difficulties will be added here with their reasons.
+
+### 11.4 Risk Register
+The five major project risks and their mitigation strategies are documented in Section 9.3. The group will review these risks during development and update their probability, impact and mitigation status when necessary.
+
+---
+
+## 12. Final Project Scope Summary
+AirWatch will be developed as a database-focused air quality monitoring and analysis system using PostgreSQL.
+
+The core system will maintain geographical information, daily air quality records, pollutant concentrations, external data source information and city-level forecasts. It will support historical AQI queries, city comparisons and SQL-based forecast accuracy analysis.
+
+Registered users will be able to configure pollution thresholds for selected cities and view generated alerts when measurements exceed those thresholds.
+
+The project will rely on external data providers for measurements and forecasts rather than developing its own prediction algorithm or using physical monitoring sensors.
+
+The primary focus will remain on database design, data integrity, meaningful relationships, SQL queries, data collection and analysis.
