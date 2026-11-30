@@ -2,7 +2,7 @@
 ## AirWatch: AQI Monitoring, Forecasting and Analysis System
 
 **Date:** 30 November 2026  
-**Database Management System:** PostgrerSQL  
+**Database Management System:** PostgreSQL  
 **Programming / Data Integration:** Python (planned)  
 
 ---
