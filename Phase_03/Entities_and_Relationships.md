@@ -2,7 +2,7 @@
 
 This document presents the proposed data model for AirWatch, based on the 10 selected entities and the project's current requirements.
 
-**Modeling note:** `PollutantReading` is treated as an M:N relationship between `AirQualityRecord` and `Pollutant`, with `concentration` as a relationship attribute. It is not an additional conceptual entity. When the ER model is converted into MySQL tables, this relationship will be implemented using an associative table.
+**Modeling note:** `PollutantReading` is treated as an M:N relationship between `AirQualityRecord` and `Pollutant`, with `concentration` as a relationship attribute. It is not an additional conceptual entity. When the ER model is converted into PostresgSQL tables, this relationship will be implemented using an associative table.
 
 # 1. Entity List and Attributes
 
