@@ -69,13 +69,8 @@ The main objectives are:
 | :--- | :--- | :--- | :--- |
 | **General User** | Monitors air quality and views forecasts. | Retrieves AQI records, pollutant concentrations, historical information and forecasts. | Read-only access to public information. |
 | **Registered User** | Uses AirWatch and configures pollution thresholds. | Reads air quality information, creates alert rules and views generated alerts. | Read access to public data and write/read access to their own alert rules and alerts. |
-| **Administrator / Data Manager** | Maintains the system's reference information and data collection process. | Manages cities, monitoring locations, data sources and data imports. | Authorized administrative access. |
-| **External API Provider** | Supplies air quality measurements and forecasts. | Provides data consumed by the system's data collection process. | No direct database access. |
-| **Environmental Researchers / Analysts** | Examine pollution patterns and historical information. | Retrieve historical records, compare cities and analyze forecasts. | Read-only analytical access, if included in the final application. |
 
-> **Note:** The administrator and data collection process may be handled by the project group rather than through a separate user-facing application.
 
----
 
 ## 3. Data Collection and Sources
 
