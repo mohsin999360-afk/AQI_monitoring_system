@@ -6,18 +6,6 @@ This document presents the proposed data model for AirWatch, based on the 10 sel
 
 # 1. Entity List and Attributes
 
-The data types below are proposed MySQL data types.
-
-### Key and nullability notation
-
-| Notation | Meaning |
-|---|---|
-| PK | Primary Key |
-| FK | Foreign Key |
-| NOT NULL | Attribute is required |
-| UNIQUE | Value, or specified combination of values, must be unique |
-| NULL | Attribute may be left empty |
-
 ## 1.1 Country
 
 **Description:** Represents a country in which AirWatch monitors air quality. A country can contain multiple cities.
