@@ -547,7 +547,7 @@ These are not necessarily denormalization violations. If the project later decid
 
 ---
 
-## 9. Additional integrity rules not fully expressed by foreign keys
+## 8. Additional integrity rules not fully expressed by foreign keys
 
 Some business rules involve more than one table and cannot be enforced by a simple foreign key:
 
@@ -561,7 +561,7 @@ Enforce these rules through application logic, a carefully designed trigger, or 
 
 ---
 
-## 10. Summary of relations
+## 9. Summary of relations
 
 The final relational design contains **11 tables**: 10 entity tables and one associative table.
 
