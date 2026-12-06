@@ -2,11 +2,6 @@
 
 ## 1. Database overview
 
-**Database:** AirWatch – AQI Monitoring, Forecasting and Analysis System  
-**DBMS:** PostgreSQL  
-**SQL client:** pgAdmin 4  
-**Schema basis:** `AirWatch_PostgreSQL_DDL.sql`
-
 The database contains **11 tables**: 10 tables corresponding to the conceptual entities and one associative table used to implement the many-to-many relationship between `AirQualityRecord` and `Pollutant`.
 
 | No. | Table name in PostgreSQL | Purpose |
@@ -23,10 +18,6 @@ The database contains **11 tables**: 10 tables corresponding to the conceptual e
 | 10 | `alertrule` | Stores the AQI threshold configured by a user for a city. |
 | 11 | `pollutionalert` | Stores alerts generated from alert rules and AQI records. |
 
-### Naming note for PostgreSQL
-
-The DDL creates table names without double quotes. PostgreSQL therefore stores and displays those identifiers in lowercase (for example, `Country` becomes `country` and `AirQualityRecord` becomes `airqualityrecord`). SQL statements can continue to use the names without quotes. The conceptual names are retained in the descriptions below for readability.
-
 ### Key and constraint notation
 
 - **PK:** Primary key. Values are unique and cannot be NULL.
@@ -36,8 +27,6 @@ The DDL creates table names without double quotes. PostgreSQL therefore stores a
 - **NULL allowed:** The column may be left without a value.
 - **Identity:** PostgreSQL automatically generates a value when one is not explicitly supplied.
 - **Default:** PostgreSQL supplies the stated value when an insert omits the column.
-
-Unless otherwise stated, columns have no default value.
 
 ---
 
@@ -389,18 +378,5 @@ Other rules are enforced by primary keys, foreign keys, unique constraints, or a
 
 ---
 
-## 5. Important data-domain notes
-
-1. **AQI values:** `aqi_value` and `predicted_aqi` are stored as `NUMERIC(6,2)` and are constrained to be non-negative. The DDL does not impose an upper AQI limit.
-2. **AQI categories:** `aqi_category` and `predicted_category` are text columns. The DDL does not restrict them to a fixed list of category names.
-3. **Coordinates:** City coordinates may be NULL. Monitoring-location coordinates are mandatory. The DDL does not add latitude/longitude range checks.
-4. **Pollutant units:** The unit is recorded in `pollutant.measurement_unit`. A reading's `concentration` should use the unit defined for its pollutant.
-5. **Timestamps:** `TIMESTAMP WITH TIME ZONE` stores timezone-aware timestamps. `CURRENT_TIMESTAMP` is used as the default for account creation, alert-rule creation, and alert generation.
-6. **Password storage:** `password_hash` must contain a secure password hash, not the original password.
-7. **Synthetic sample data:** Rows inserted by the sample-data script are demonstration data and should not be represented as verified official measurements.
-
 ---
 
-## 6. Summary
-
-The AirWatch PostgreSQL database consists of 11 tables. Each table has a defined purpose, attributes, data types, key structure, nullability rules, and constraints. The foreign-key relationships maintain referential integrity, while unique and check constraints enforce important data rules. Rules involving multiple related tables or scheduling behavior are handled by application logic or database triggers rather than by simple column constraints.
