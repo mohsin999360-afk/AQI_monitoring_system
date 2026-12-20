@@ -1,5 +1,5 @@
 # ERD 
-## Link for ER diagram:https://drive.google.com/file/d/1_Vx5GyTj0QhNLupU4kSOQPSxvesBn25A/view?usp=sharing
+## Link for ER diagram:https://drive.google.com/file/d/15PFxrhVrnO5BofLcSlShnpdCDZJmWXlJ/view?usp=sharing
 
 ## Design decisions and alternatives that we rejected:
 *  Added pullutent as a seperate entity instead of having it as an attribute of AQI record
