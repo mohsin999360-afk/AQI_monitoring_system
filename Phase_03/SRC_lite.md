@@ -10,19 +10,20 @@
 ## 1. Introduction
 
 ### 1.1 Purpose
-This document specifies the data-related requirements of AirWatch, an Air Quality Index (AQI) Monitoring, Forecasting and Analysis System. It defines the information the system will collect and store, the operations it must support, the business rules governing its data, and the requirements for maintaining data integrity, security and consistency.
 
-This document will guide the database design, ER diagram, relational schema, SQL implementation, data integration and testing.
+This document specifies the data-related requirements of AirWatch, an Air Quality Index (AQI) Monitoring, Forecasting and Analysis System. It defines the information the system will collect and store, and the operations the system must support. It also sets out the business rules that govern its data, and the requirements for keeping that data accurate, secure and consistent.
+
+The document is meant to serve as a reference for the rest of the project. It will guide the database design, the ER diagram, the relational schema and the SQL implementation. It will also guide data integration and testing, so that every stage of the work stays consistent with the requirements described here.
 
 ### 1.2 Scope
-AirWatch will collect air quality measurements and AQI forecasts from external data sources for selected cities and monitoring locations. It will maintain daily historical AQI records, store individual pollutant concentrations, provide city-level forecasts, and support historical analysis and comparisons between cities.
 
-The system will also provide registered users with the ability to configure pollution thresholds for selected cities. When a daily AQI measurement exceeds a user's configured threshold, the system will generate and store a pollution alert.
+AirWatch will collect air quality measurements and AQI forecasts from external data sources for selected cities and monitoring locations. It will maintain daily historical AQI records and store the concentrations of individual pollutants. It will also provide city-level forecasts, and support historical analysis and comparisons between cities.
 
-Forecast accuracy analysis will be performed through database queries by comparing stored forecasts with actual daily AQI measurements for corresponding cities and dates.
+The system will also let registered users configure pollution thresholds for selected cities. When a daily AQI measurement exceeds a user's configured threshold, the system will generate a pollution alert and store it.
 
-The system will not develop its own AQI forecasting algorithm, use physical monitoring sensors, send SMS or email notifications, or guarantee worldwide air quality coverage.
+Forecast accuracy analysis will be carried out through database queries. These queries will compare the stored forecasts with the actual daily AQI measurements for the corresponding cities and dates.
 
+The following are outside the scope of the system. It will not develop its own AQI forecasting algorithm and will not use physical monitoring sensors. It will not send SMS or email notifications, and it will not guarantee worldwide air quality coverage.
 ### 1.3 Definitions
 
 | Term | Definition |
