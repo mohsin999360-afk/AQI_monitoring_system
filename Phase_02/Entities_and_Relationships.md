@@ -1,9 +1,12 @@
 # AirWatch: Entities and Relationships
 
-This document presents the proposed data model for AirWatch, based on the 10 selected entities and the project's current requirements.
+This document presents the proposed data model for AirWatch. It describes how the information the system needs to store is organized into entities, attributes and relationships. The model is based on the 10 entities selected for the project and on the project's current requirements, and it may be refined as those requirements develop.
 
-**Modeling note:** `PollutantReading` is treated as an M:N relationship between `AirQualityRecord` and `Pollutant`, with `concentration` as a relationship attribute. It is not an additional conceptual entity. When the ER model is converted into PostresgSQL tables, this relationship will be implemented using an associative table.
+**Modeling note:** `PollutantReading` is modeled as a many-to-many (M:N) relationship between `AirQualityRecord` and `Pollutant`. One air quality record can include readings for many pollutants, and one pollutant can appear in the readings of many air quality records. The value that connects the two, `concentration`, is an attribute of the relationship itself and does not belong to either side alone.
 
+For this reason, `PollutantReading` is not an additional conceptual entity. The conceptual model keeps the same 10 entities, and the pollutant readings are represented only as a relationship between two of them.
+
+When the ER model is converted into PostgreSQL tables, this relationship will be implemented as an associative table. That table will link the two entities and store the `concentration` value for each combination of air quality record and pollutant.
 # 1. Entity List and Attributes
 
 ## 1.1 Country
