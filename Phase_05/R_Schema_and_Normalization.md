@@ -4,14 +4,13 @@
 
 ### Design decisions
 
-- The conceptual model contains 10 entities: `Country`, `City`, `MonitoringLocation`, `AirQualityRecord`, `Pollutant`, `AQIForecast`, `Source`, `User`, `AlertRule`, and `PollutionAlert`.
-- `PollutantReading` is the associative relation created from the many-to-many relationship between `AirQualityRecord` and `Pollutant`. It is not counted as an additional conceptual entity.
-- AQI records are daily: a monitoring location can have at most one AQI record for a date.
-- Forecasts are city-level: one forecast is stored per city and target date. The first forecast retrieved for that city/date is retained.
-- An alert rule belongs to one user and one city. A user can have at most one rule for a given city.
-- A pollution alert is associated with the rule that caused it and the AQI record that triggered it.
-- Historical AQI and forecast data should not be casually deleted. The application should normally deactivate records or retain them for historical analysis.
-
+* The conceptual model consists of 10 entities: `Country`, `City`, `MonitoringLocation`, `AirQualityRecord`, `Pollutant`, `AQIForecast`, `Source`, `User`, `AlertRule` and `PollutionAlert`.
+* `PollutantReading` is the associative relation created from the many-to-many relationship between `AirQualityRecord` and `Pollutant`. It is not counted as an additional conceptual entity.
+* AQI records are daily: a monitoring location can have at most one AQI record for any given date.
+* Forecasts are city-level: one forecast is stored for each city and target date. The first forecast retrieved for that city and date is retained.
+* An alert rule belongs to one user and one city. A user can have at most one rule for a given city.
+* A pollution alert is associated with the rule that caused it and with the AQI record that triggered it.
+* Historical AQI and forecast data should not be deleted casually. The application should normally deactivate records, or retain them, for historical analysis.
 ---
 
 ## 2. ERD-to-relational mapping
