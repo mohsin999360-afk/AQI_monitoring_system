@@ -98,7 +98,7 @@ The planned data collection process is:
 1. Retrieve daily air quality measurements from an external API.
 2. Validate the received information.
 3. Associate each measurement with its monitoring location, date and data source.
-4. Store the AQI value and available pollutant concentrations in MySQL.
+4. Store the AQI value and available pollutant concentrations in Postgresql.
 5. Retrieve AQI forecasts according to the project's fixed forecasting schedule.
 6. Store the forecasts without replacing previously retained forecasts for the same city and target date.
 
