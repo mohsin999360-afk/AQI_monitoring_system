@@ -6,16 +6,16 @@
 Group Name: SELECT * FROM Winners
 
 ###Member1:
-Name: 
+Name: Rana Muhammad Mohsin 
 
-Roll Number:
+Roll Number: BCSF25M016 
 
 Assigned Role: Database design, ERD, relational schema and SQL implementation
 
 ###Member2:
-Name: 
+Name: Awais siddique
 
-Roll Number: 
+Roll Number: BCSF25M041
 
 Assigned Role
 API integration, data collection, Python scripting and testing
