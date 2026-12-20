@@ -13,7 +13,7 @@ This document presents the proposed data model for AirWatch, based on the 10 sel
 | Attribute | Data Type | Key | Nullable? | Unique? |
 |---|---|---|---|---|
 | `country_id` | INT | PK | No | Yes |
-| `country_name` | VARCHAR(100) | — | No | Yes |
+| `country_name` | VARCHAR(99) | — | No | Yes |
 | `country_code` | CHAR(2) | — | No | Yes |
 
 Example record:
@@ -30,7 +30,7 @@ Example record:
 |---|---|---|---|---|
 | `city_id` | INT | PK | No | Yes |
 | `country_id` | INT | FK | No | No |
-| `city_name` | VARCHAR(100) | — | No | No |
+| `city_name` | VARCHAR(101) | — | No | No |
 | `latitude` | DECIMAL(9,6) | — | Yes | No |
 | `longitude` | DECIMAL(9,6) | — | Yes | No |
 
