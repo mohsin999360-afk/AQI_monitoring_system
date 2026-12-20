@@ -18,15 +18,15 @@ The database contains **11 tables**: 10 tables corresponding to the conceptual e
 | 10 | `alertrule` | Stores the AQI threshold configured by a user for a city. |
 | 11 | `pollutionalert` | Stores alerts generated from alert rules and AQI records. |
 
-### Key and constraint notation
+## Key and constraint notation
 
-- **PK:** Primary key. Values are unique and cannot be NULL.
-- **FK:** Foreign key. The column references a key in another table.
-- **UQ:** Unique constraint. Duplicate values, or duplicate combinations, are rejected.
-- **NN:** `NOT NULL`. A value must be supplied.
-- **NULL allowed:** The column may be left without a value.
-- **Identity:** PostgreSQL automatically generates a value when one is not explicitly supplied.
-- **Default:** PostgreSQL supplies the stated value when an insert omits the column.
+* **PK:** Primary key. Its values must be unique and can never be NULL.
+* **FK:** Foreign key. The column refers to a key in another table.
+* **UQ:** Unique constraint. Duplicate values, or duplicate combinations of values, are rejected.
+* **NN:** `NOT NULL`. A value must always be provided.
+* **NULL allowed:** The column may be left empty, with no value.
+* **Identity:** PostgreSQL generates a value automatically when none is explicitly supplied.
+* **Default:** PostgreSQL fills in the stated value when an insert leaves the column out.
 
 ---
 
