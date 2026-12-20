@@ -3,19 +3,19 @@
 
 ##1. Group Information
 
-Group Name: [Enter Group Name]
+Group Name: SELECT * FROM Winners
 
 ###Member1:
-Name:
+Name: 
 
 Roll Number:
 
 Assigned Role: Database design, ERD, relational schema and SQL implementation
 
 ###Member2:
-Name:
+Name: 
 
-Roll Number:
+Roll Number: 
 
 Assigned Role
 API integration, data collection, Python scripting and testing
