@@ -13,7 +13,7 @@
 **Name:** Awais Siddique
 **Roll Number:** BCSF25M041
 
-**GitHub Repository:**
+**GitHub Repository:** https://github.com/mohsin999360-afk/AQI_monitoring_system
 
 ## 2. Project Overview and Problem Statement
 
