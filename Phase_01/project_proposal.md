@@ -2,7 +2,7 @@
 
 ## 1. Group Information
 
-**Group Name:** SELECT * FROM Winners
+**Group Name:** G-23
 
 ### Member 1
 **Name:** Rana Muhammad Mohsin
