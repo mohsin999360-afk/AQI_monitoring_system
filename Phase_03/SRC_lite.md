@@ -43,7 +43,6 @@ The following are outside the scope of the system. It will not develop its own A
 This document is intended for:
 - The project group members responsible for database design and implementation.
 - The course instructor and teaching assistant.
-- Developers responsible for Python-based data collection and integration.
 - Anyone reviewing or evaluating the AirWatch database system.
 
 ### 1.5 Problem Statement
